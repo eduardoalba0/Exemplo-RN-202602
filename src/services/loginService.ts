@@ -5,7 +5,7 @@ import {
     sendEmailVerification,
     signOut
 } from 'firebase/auth';
-import { auth } from '../../firebase-init';
+import { auth } from '../utils/firebase-init';
 import { Usuario } from '../models/Usuario';
 import { UsuarioRepository } from '../repositories/UsuarioRepository';
 
@@ -53,6 +53,15 @@ function useAuthService() {
         }
     }
 
+    const atualizarPerfil = async (usuario: Usuario): Promise<Usuario> => {
+        try {
+            const usuarioAtualizado = repository.salvar(usuario)
+            return usuarioAtualizado
+        } catch (error) {
+            throw error;
+        }
+    }
+
     const recuperarSenha = async (email: string): Promise<void> => {
         try {
             await sendPasswordResetEmail(auth, email);
@@ -61,7 +70,7 @@ function useAuthService() {
         }
     }
 
-    return { cadastrarEmailSenha, loginEmailSenha, recuperarSenha, buscarUsuario };
+    return { cadastrarEmailSenha, loginEmailSenha, recuperarSenha, buscarUsuario, atualizarPerfil };
 }
 
 export default useAuthService;

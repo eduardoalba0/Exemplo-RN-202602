@@ -11,7 +11,7 @@ import {
     query,
     WhereFilterOp
 } from "firebase/firestore"
-import { db } from "../../firebase-init"
+import { db } from "../utils/firebase-init"
 import BaseModel from "../models/BaseModel"
 import firebaseConverter from "../converters/firebaseConverter"
 
@@ -26,6 +26,7 @@ export abstract class BaseRepository<T extends BaseModel> {
     async salvar(entidade: T): Promise<T> {
         if (entidade.getId()) {
             const docRef = doc(this.collectionRef, entidade.getId());
+            entidade.setAtualizadoEm(new Date());
             await setDoc(docRef, entidade);
             return entidade;
         } else {
@@ -37,7 +38,6 @@ export abstract class BaseRepository<T extends BaseModel> {
     async buscarId(id: string): Promise<T | null> {
         const docRef = doc(this.collectionRef, id);
         const docSnap = await getDoc(docRef);
-        console.log("Id:" + id)
         return docSnap.exists() ? docSnap.data() as T : null;
     }
 

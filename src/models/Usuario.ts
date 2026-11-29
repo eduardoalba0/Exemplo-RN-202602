@@ -6,6 +6,7 @@ export class Usuario extends BaseModel {
     private email: string;
     private senha: string;
     private endereco: Endereco;
+    private urlImagem: string;
 
     constructor(dados?: any) {
         super(dados);
@@ -13,6 +14,7 @@ export class Usuario extends BaseModel {
         this.email = dados?.email || null
         this.senha = dados?.senha || null
         this.endereco = dados?.endereco || new Endereco()
+        this.urlImagem = dados?.urlImagem
     }
 
     override toFirestore(): any {
@@ -30,6 +32,7 @@ export class Usuario extends BaseModel {
         this.email = dados.email;
         this.senha = dados.senha;
         this.endereco = new Endereco(dados.endereco)
+        this.urlImagem = dados.urlImagem
         return this;
     }
 
@@ -47,6 +50,10 @@ export class Usuario extends BaseModel {
 
     getEndereco(): Endereco {
         return this.endereco;
+    }
+
+    getUrlImagem(): string {
+        return this.urlImagem;
     }
 
 }

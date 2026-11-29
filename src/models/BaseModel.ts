@@ -5,8 +5,8 @@ export default abstract class BaseModel {
 
     constructor(dados?: any) {
         this.id = dados?.id || null;
-        this.criadoEm = new Date();
-        this.atualizadoEm = new Date();
+        this.criadoEm = dados?.criadoEm || new Date();
+        this.atualizadoEm = dados?.atualizadoEm || new Date();
     }
 
     toFirestore(): any {

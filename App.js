@@ -5,7 +5,7 @@ import { PaperProvider } from "react-native-paper";
 import { NavigationContainer } from "@react-navigation/native";
 import { useEffect } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from './firebase-init';
+import { auth } from './src/utils/firebase-init';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUsuarioLogado } from './src/slices/usuarioSlice';
 import useAuthService from "./src/services/loginService";
