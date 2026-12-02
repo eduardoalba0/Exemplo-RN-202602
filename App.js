@@ -2,7 +2,7 @@ import { PaperProvider } from "react-native-paper";
 import { NavigationContainer } from "@react-navigation/native";
 import { useState, useEffect } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { auth } from "./firebase-init";
+import { auth } from "./src/utils/firebase-init";
 import LoginStackNavigator from "./src/components/LoginStackNavigator";
 import DrawerNavigator from "./src/components/DrawerNavigator";
 import { Provider, useDispatch, useSelector } from "react-redux";

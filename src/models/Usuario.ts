@@ -6,6 +6,7 @@ export default class Usuario extends BaseModel {
     private email: string;
     private senha: string;
     private endereco: Endereco;
+    private urlImagem: String;
 
     constructor(dados?: any) {
         super(dados) // Chama o construtor da BaseModel
@@ -13,6 +14,7 @@ export default class Usuario extends BaseModel {
         this.email = dados?.email || null
         this.senha = dados?.senha || null
         this.endereco = dados?.endeeco || new Endereco()
+        this.urlImagem = dados?.urlImagem || null
     }
 
 
@@ -30,6 +32,7 @@ export default class Usuario extends BaseModel {
         this.nome = dados.nome
         this.email = dados.email
         this.endereco = new Endereco(dados.endereco)
+        this.urlImagem = dados.urlImagem
         return this
     }
 
@@ -45,6 +48,10 @@ export default class Usuario extends BaseModel {
 
     getEndereco() {
         return this.endereco
+    }
+
+    getUrlImagem() {
+        return this.urlImagem
     }
 
 }

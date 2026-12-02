@@ -1,7 +1,7 @@
 import { addDoc, collection, CollectionReference, deleteDoc, doc, getDoc, getDocs, query, setDoc, where, WhereFilterOp } from "firebase/firestore";
 import BaseModel from "../models/BaseModel";
 import firebaseConverter from "../converters/firebaseConverter";
-import { db } from "../../firebase-init";
+import { db } from "../utils/firebase-init";
 
 export abstract class BaseRepository<T extends BaseModel> {
     private collectionRef: CollectionReference;

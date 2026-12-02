@@ -5,7 +5,7 @@ import {
     sendEmailVerification, // Função importada para verificar o e-mail
     signOut
 } from 'firebase/auth';
-import { auth } from '../../firebase-init';
+import { auth } from '../utils/firebase-init';
 import UsuarioRepository from '../repositories/UsuarioRepository';
 
 const usuarioRepository = new UsuarioRepository()
@@ -44,7 +44,6 @@ function useAuthService() {
         }
     }
 
-
     const recuperarSenha = async (usuario) => {
         try {
             await sendPasswordResetEmail(auth, usuario.email);
@@ -53,7 +52,15 @@ function useAuthService() {
         }
     }
 
-    return { cadastrarEmailSenha, loginEmailSenha, recuperarSenha, buscarUsuario };
+    const atualizarPerfil = async (usuario) => {
+        try {
+            await usuarioRepository.salvar(usuario)
+        } catch (error) {
+            throw error
+        }
+    }
+
+    return { cadastrarEmailSenha, loginEmailSenha, recuperarSenha, buscarUsuario, atualizarPerfil };
 }
 
 export default useAuthService;
