@@ -2,8 +2,9 @@ import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerI
 import StackNavigator from "./StackNavigator";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import PageIFPR from "../pages/PageIFPR";
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View, Text } from "react-native";
 import { useState } from "react";
+import { Avatar } from "react-native-paper";
 
 const Drawer = createDrawerNavigator();
 
